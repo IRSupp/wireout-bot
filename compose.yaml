@@ -1,6 +1,6 @@
 name: wireout
 x-runtime: &runtime
-  image: ${WIREOUT_IMAGE:-boroumandhosein/wireout-bot:1.1.0}
+  image: ${WIREOUT_IMAGE:-boroumandhosein/wireout-bot:1.3.0}
   env_file:
     - path: ./app.env
       format: raw
@@ -26,7 +26,7 @@ services:
       - database:/var/lib/postgresql/data
     restart: unless-stopped
     healthcheck:
-      test: [CMD-SHELL, 'pg_isready -U wireout -d wireout']
+      test: [CMD-SHELL, 'pg_isready -h 127.0.0.1 -U wireout -d wireout']
       interval: 5s
       timeout: 5s
       retries: 20

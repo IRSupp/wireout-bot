@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """English-only customer setup. Contains no bot implementation or vendor secrets."""
 import base64
-import getpass
 import hashlib
 import json
 import os
@@ -18,12 +17,8 @@ ROOT = Path(__file__).resolve().parent
 
 
 def secret_input(label):
-    print("Hidden input: typing and paste work, but no characters or stars are displayed.", flush=True)
-    print("Paste with your terminal's paste command (usually right-click or Ctrl+Shift+V), then press Enter.", flush=True)
-    value = getpass.getpass(label + ": ")
-    if value:
-        print("Input received.", flush=True)
-    return value
+    # Visible input is intentional: users must be able to see typing and paste.
+    return input(label + " (visible input): ")
 
 
 def run(*args, **kwargs):
@@ -62,15 +57,15 @@ def main():
         raise SystemExit("This release requires Linux x86_64 (AMD64).")
     if os.geteuid() != 0:
         raise SystemExit("Run: sudo bash install.sh")
-    print("WireOut Bot 1.1.0 - Installation")
+    print("WireOut Bot 1.3.0 - Installation")
     if (ROOT / "app.env").exists() or (ROOT / "install.env").exists():
         raise SystemExit("Existing configuration found. Nothing was overwritten. Use the upgrade guide.")
     if not shutil.which("docker"):
         raise SystemExit("Install Docker Engine and Docker Compose v2.30+ using https://docs.docker.com/engine/install/ then run again.")
     run("docker", "info", stdout=subprocess.DEVNULL)
     run("docker", "compose", "version")
-    image = ask("Docker image", default="boroumandhosein/wireout-bot:1.1.0", pattern=r"[a-zA-Z0-9][a-zA-Z0-9_./:@-]+")
-    archive = ROOT / "wireout-bot-1.1.0-amd64.tar.gz"
+    image = ask("Docker image", default="boroumandhosein/wireout-bot:1.3.0", pattern=r"[a-zA-Z0-9][a-zA-Z0-9_./:@-]+")
+    archive = ROOT / "wireout-bot-1.3.0-amd64.tar.gz"
     if archive.exists():
         checks = ROOT / "SHA256SUMS"
         expected = next((parts[0] for line in checks.read_text().splitlines() if len(parts := line.split()) == 2 and parts[1] == archive.name), None) if checks.is_file() else None
